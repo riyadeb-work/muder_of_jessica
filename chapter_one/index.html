@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murder of Jessica – Chapter 1</title>
+<meta name="description" content="Murder of Jessica – Chapter 1: A Death Unannounced. Chapter 2 coming soon.">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --surface: #fffdf9;
+    --text: #2a2622;
+    --muted: #7a7068;
+    --accent: #8b2e2e;
+    --line: #e4ddd2;
+    --progress: #8b2e2e;
+    --font-body: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+    --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --size: 19px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #17151a;
+    --surface: #1f1c22;
+    --text: #e9e3d8;
+    --muted: #9b928a;
+    --accent: #e0a08f;
+    --line: #35303a;
+    --progress: #e0a08f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #17151a;
+      --surface: #1f1c22;
+      --text: #e9e3d8;
+      --muted: #9b928a;
+      --accent: #e0a08f;
+      --line: #35303a;
+      --progress: #e0a08f;
+    }
+  }
+  :root[data-theme="sepia"] {
+    --bg: #efe4cf;
+    --surface: #f6eedd;
+    --text: #3b2f1e;
+    --muted: #7d6b50;
+    --accent: #7a3b1d;
+    --line: #dccdb0;
+    --progress: #7a3b1d;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--size);
+    line-height: 1.75;
+  }
+
+  /* Reading progress bar */
+  #progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: var(--progress); z-index: 20; transition: width .1s linear;
+  }
+
+  /* Top bar */
+  header.bar {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-ui);
+  }
+  .bar-inner {
+    max-width: 760px; margin: 0 auto; padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px; justify-content: space-between;
+  }
+  .book-title { font-size: 15px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .controls { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+  .btn {
+    font-family: var(--font-ui); font-size: 14px; color: var(--text);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 10px; cursor: pointer; min-width: 36px; min-height: 36px;
+  }
+  .btn:hover, .btn:focus-visible { border-color: var(--accent); outline: none; }
+  .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+  /* Layout */
+  main { max-width: 680px; margin: 0 auto; padding: 48px 20px 40px; }
+  .chapter-head { text-align: center; margin-bottom: 56px; }
+  .chapter-num {
+    font-family: var(--font-ui); font-size: 13px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 10px;
+  }
+  h1.chapter-title {
+    font-size: 2.1em; line-height: 1.2; margin: 0 0 14px; font-weight: 700;
+  }
+  .ornament { color: var(--muted); letter-spacing: .6em; margin-top: 18px; }
+  .meta { font-family: var(--font-ui); font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+  article p {
+    margin: 0 0 1.15em;
+    text-align: left;
+    hyphens: auto;
+  }
+  article p.dialogue { padding-left: 1.1em; border-left: 2px solid var(--line); }
+  article p.lead:first-of-type::first-letter {
+    float: left; font-size: 3.4em; line-height: .9; padding: 6px 10px 0 0;
+    color: var(--accent); font-weight: 700;
+  }
+  .location {
+    font-family: var(--font-ui); font-size: 12px; letter-spacing: .2em;
+    text-transform: uppercase; color: var(--muted); text-align: center; margin: 0 0 28px;
+  }
+  .scene {
+    font-family: var(--font-ui); font-size: 14px; font-weight: 600;
+    color: var(--accent); margin: 2.4em 0 1.2em; text-align: center;
+    letter-spacing: .04em;
+  }
+  .scene-break { text-align: center; color: var(--muted); margin: 2em 0; letter-spacing: .5em; }
+  .note {
+    margin: 1.4em auto 1.6em; max-width: 90%; padding: 18px 22px; text-align: center;
+    font-style: italic; font-size: 1.05em; background: var(--surface);
+    border: 1px dashed var(--accent); border-radius: 10px;
+  }
+  .time { font-family: var(--font-ui); font-size: 14px; color: var(--muted); font-style: italic; margin: 1.4em 0 0.6em; }
+
+  /* Chapter 2 teaser / end card */
+  .end {
+    margin: 64px 0 24px; padding: 28px 24px; text-align: center;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    font-family: var(--font-ui);
+  }
+  .end .tag {
+    display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--bg); background: var(--accent); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px;
+  }
+  .end h2 { font-family: var(--font-body); font-size: 1.4em; margin: 0 0 8px; }
+  .end p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+
+  /* Chapter list */
+  nav.chapters {
+    max-width: 680px; margin: 0 auto; padding: 0 20px 56px; font-family: var(--font-ui);
+  }
+  nav.chapters h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+  nav.chapters ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  nav.chapters li a, nav.chapters li span {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--text); text-decoration: none; font-size: 15px;
+  }
+  nav.chapters li a:hover, nav.chapters li a:focus-visible { border-color: var(--accent); outline: none; }
+  nav.chapters li span { color: var(--muted); }
+  nav.chapters .pill { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--line); color: var(--muted); white-space: nowrap; }
+  nav.chapters .pill.now { background: var(--accent); color: var(--bg); }
+
+  footer {
+    text-align: center; font-family: var(--font-ui); font-size: 13px; color: var(--muted);
+    padding: 24px 16px 40px; border-top: 1px solid var(--line);
+  }
+
+  /* Reading size controls (scaled via --size) */
+  body.size-s { --size: 17px; }
+  body.size-l { --size: 22px; }
+  body.size-xl { --size: 25px; }
+
+  @media (max-width: 480px) {
+    main { padding: 32px 16px 32px; }
+    h1.chapter-title { font-size: 1.75em; }
+    .book-title { font-size: 14px; }
+    .btn { padding: 6px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #progress { transition: none; } }
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="bar-inner">
+    <div class="book-title">Murder of Jessica</div>
+    <div class="controls" role="toolbar" aria-label="Reading settings">
+      <button class="btn" id="smaller" aria-label="Smaller text">A−</button>
+      <button class="btn" id="bigger" aria-label="Larger text">A+</button>
+      <button class="btn" id="theme" aria-label="Change colour theme" title="Change theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="chapter-head" id="top">
+    <p class="chapter-num">Chapter 1</p>
+    <h1 class="chapter-title">A Death Unannounced</h1>
+    <div class="ornament" aria-hidden="true">✦ ✦ ✦</div>
+  </section>
+
+  <article>
+    <p class="location">Blackwood City</p>
+
+    <p class="lead">The city never truly slept.</p>
+
+    <p>Blackwood City was known for its magnificent skyscrapers, luxurious apartments and wealthy business families. During the day, it was a symbol of success and opportunity. At night, however, its glittering streets concealed stories that nobody wanted to tell.</p>
+
+    <p class="time">7:15 AM on a cold Thursday morning.</p>
+
+    <p>The city was slowly waking up. Cars filled the roads, coffee shops began opening their doors, and office workers hurried towards their destinations.</p>
+
+    <p>But something unusual was happening on the thirty-second floor of one of the city's most expensive residential buildings — The Grand Meridian.</p>
+
+    <p>A housekeeper stood outside the penthouse door, repeatedly knocking.</p>
+
+    <p class="dialogue">"Madam Jessica?"</p>
+
+    <p>There was no response.</p>
+
+    <p>She knocked again.</p>
+
+    <p class="dialogue">"Madam? It's already morning. Should I prepare your breakfast?"</p>
+
+    <p>Silence.</p>
+
+    <p>Margaret Wilson had worked for Jessica Williams for almost eight years. She knew Jessica's habits better than most people. Jessica was a disciplined woman who rarely slept beyond seven in the morning.</p>
+
+    <p>Something didn't feel right.</p>
+
+    <p>Margaret tried calling her phone. It rang several times, but nobody answered.</p>
+
+    <p>With growing anxiety, she slowly turned the door handle.</p>
+
+    <p>It was unlocked.</p>
+
+    <p class="dialogue">"Madam?"</p>
+
+    <p>She stepped inside.</p>
+
+    <p>The living room was unusually quiet. A coffee cup sat on the centre table. One of the curtains was partially open, allowing the morning sunlight to enter.</p>
+
+    <p>Margaret walked towards the bedroom.</p>
+
+    <p>And then she stopped.</p>
+
+    <p>Jessica was lying motionless on the floor beside her bed.</p>
+
+    <p>For a moment, Margaret couldn't understand what she was seeing.</p>
+
+    <p class="dialogue">"Madam...?"</p>
+
+    <p>She moved closer.</p>
+
+    <p class="dialogue">"JESSICA!"</p>
+
+    <p>Her voice echoed through the penthouse.</p>
+
+    <p>The coffee cup slipped from her hand and shattered against the marble floor.</p>
+
+    <p>Margaret rushed towards the bedroom entrance, trembling. She looked at Jessica again, desperately hoping she would move.</p>
+
+    <p>But she didn't.</p>
+
+    <p>Margaret immediately grabbed her phone and called emergency services.</p>
+
+    <p class="dialogue">"Please... please send someone! Something has happened to Madam Jessica!"</p>
+
+    <p>Her voice broke.</p>
+
+    <p class="dialogue">"She's not responding. I think... I think she's dead."</p>
+
+    <div class="scene-break" aria-hidden="true">✦</div>
+
+    <h2 class="scene">7:48 AM · Blackwood City Police Department</h2>
+
+    <p>Detective Daniel Carter was reviewing some paperwork when his desk phone rang.</p>
+
+    <p class="dialogue">"Detective Carter speaking."</p>
+
+    <p class="dialogue">"Sir, we have a possible murder case at The Grand Meridian. A woman has been found dead inside her penthouse."</p>
+
+    <p>Daniel put down his pen.</p>
+
+    <p class="dialogue">"Do we have an identity?"</p>
+
+    <p class="dialogue">"Yes, sir. The victim is Jessica Williams. She's the CEO of Williams Technologies."</p>
+
+    <p>Daniel paused for a moment.</p>
+
+    <p>He knew the name.</p>
+
+    <p>Almost everyone in Blackwood City did.</p>
+
+    <p class="dialogue">"Secure the apartment. Don't let anyone enter or leave without permission. I'm on my way."</p>
+
+    <p>He grabbed his coat, collected his investigation bag and headed towards the parking area.</p>
+
+    <div class="scene-break" aria-hidden="true">✦</div>
+
+    <h2 class="scene">8:20 AM · The Crime Scene</h2>
+
+    <p>When Daniel arrived, several police officers were already inside the building.</p>
+
+    <p>He entered the penthouse and was greeted by a forensic team examining the bedroom.</p>
+
+    <p class="dialogue">"Good morning, Detective," said Officer James.</p>
+
+    <p class="dialogue">"What do we have?"</p>
+
+    <p class="dialogue">"Victim identified as Jessica Williams, aged thirty-two. Her housekeeper discovered the body this morning."</p>
+
+    <p>Daniel put on his gloves and entered the bedroom.</p>
+
+    <p>He looked at Jessica.</p>
+
+    <p>She was still wearing the elegant black evening gown she had worn to the business party the previous night. A pair of expensive heels lay near the bedroom entrance, and her diamond earrings were still in place.</p>
+
+    <p>Her appearance suggested that she had returned home after the event and had never changed her clothes.</p>
+
+    <p>The room appeared relatively undisturbed. There were no obvious signs of a struggle.</p>
+
+    <p>Daniel carefully examined the surroundings.</p>
+
+    <p class="dialogue">"Who discovered the body?"</p>
+
+    <p class="dialogue">"Her housekeeper, Margaret Wilson. She's waiting in the living room."</p>
+
+    <p class="dialogue">"Has anyone touched anything?"</p>
+
+    <p class="dialogue">"Not after the initial emergency response, sir."</p>
+
+    <p>Daniel looked around again.</p>
+
+    <p class="dialogue">"Where is her phone?"</p>
+
+    <p class="dialogue">"On the bedside table, sir."</p>
+
+    <p class="dialogue">"Any sign of forced entry?"</p>
+
+    <p class="dialogue">"None. The front door was unlocked when the housekeeper arrived."</p>
+
+    <p>Daniel frowned.</p>
+
+    <p>He walked towards the bedside table and examined the phone.</p>
+
+    <p>Then he noticed something.</p>
+
+    <p>A small piece of paper was lying partially underneath it.</p>
+
+    <p>He carefully pulled it out.</p>
+
+    <p>There were only a few handwritten words:</p>
+
+    <p class="note">"We need to talk. Tomorrow. No excuses."</p>
+
+    <p>Daniel read it twice.</p>
+
+    <p class="dialogue">"Who wrote this?"</p>
+
+    <p class="dialogue">"We don't know yet, sir."</p>
+
+    <p>Daniel placed the note inside an evidence pouch.</p>
+
+    <p class="dialogue">"Find out."</p>
+
+    <div class="end" role="status">
+      <span class="tag">Coming soon</span>
+      <h2>Chapter 2</h2>
+      <p>The note on the bedside table raises more questions than it answers. Check back soon for the next chapter.</p>
+    </div>
+  </article>
+</main>
+
+<nav class="chapters" aria-label="Chapters">
+  <h3>Chapters</h3>
+  <ol>
+    <li><a href="#top" aria-current="page"><span>1 · A Death Unannounced</span><span class="pill now">Reading</span></a></li>
+    <li><span><span>2 · Coming soon</span><span class="pill">Soon</span></span></li>
+  </ol>
+</nav>
+
+<footer>
+  <div>Murder of Jessica · Chapter 1 of 2 (in progress)</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var body = document.body;
+
+  // Safe storage helpers (may be blocked in some browsers/private modes)
+  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+  // Font size
+  var sizes = ["s", "m", "l", "xl"];
+  var size = load("jess-size") || "m";
+  if (sizes.indexOf(size) === -1) size = "m";
+  function applySize() {
+    body.classList.remove("size-s", "size-l", "size-xl");
+    if (size !== "m") body.classList.add("size-" + size);
+    save("jess-size", size);
+  }
+  document.getElementById("smaller").addEventListener("click", function () {
+    var i = sizes.indexOf(size); if (i > 0) { size = sizes[i - 1]; applySize(); }
+  });
+  document.getElementById("bigger").addEventListener("click", function () {
+    var i = sizes.indexOf(size); if (i < sizes.length - 1) { size = sizes[i + 1]; applySize(); }
+  });
+  applySize();
+
+  // Theme: auto (system) -> light -> sepia -> dark -> auto
+  var themes = ["auto", "light", "sepia", "dark"];
+  var theme = load("jess-theme") || "auto";
+  if (themes.indexOf(theme) === -1) theme = "auto";
+  var themeBtn = document.getElementById("theme");
+  function applyTheme() {
+    if (theme === "auto") root.removeAttribute("data-theme");
+    else root.setAttribute("data-theme", theme);
+    themeBtn.setAttribute("title", "Theme: " + theme);
+    themeBtn.setAttribute("aria-label", "Theme: " + theme + ". Click to change");
+    save("jess-theme", theme);
+  }
+  themeBtn.addEventListener("click", function () {
+    theme = themes[(themes.indexOf(theme) + 1) % themes.length];
+    applyTheme();
+  });
+  applyTheme();
+
+  // Reading progress
+  var bar = document.getElementById("progress");
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + "%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+})();
+</script>
+</body>
+</html>
